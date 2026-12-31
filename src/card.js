@@ -1,17 +1,28 @@
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const valid = u => /^[a-z\d](?:[a-z\d-]{0,38})$/i.test(u || '');
 
-async function fetchStats(username, { token, fetcher = fetch } = {}) {
-  if (!valid(username)) throw new Error('Invalid GitHub username');
-  const get = async path => {
-    const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-card' };
-    if (token) headers.Authorization = `Bearer ${token}`;
-    const r = await fetcher('https://api.github.com' + path, { headers });
+function client({ token, fetcher }) {
+  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-card' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const check = r => {
     if (r.status === 404) throw new Error('User not found');
     if (r.status === 403 || r.status === 429) throw new Error('GitHub rate limit, try later');
     if (!r.ok) throw new Error('GitHub API error ' + r.status);
     return r.json();
   };
+  return {
+    get: async path => check(await fetcher('https://api.github.com' + path, { headers })),
+    graphql: async (query, variables) => {
+      const body = await check(await fetcher('https://api.github.com/graphql', { method: 'POST', headers, body: JSON.stringify({ query, variables }) }));
+      if (body.errors) throw new Error('GitHub API error');
+      return body.data;
+    }
+  };
+}
+
+async function fetchStats(username, { token, fetcher = fetch } = {}) {
+  if (!valid(username)) throw new Error('Invalid GitHub username');
+  const { get } = client({ token, fetcher });
   const user = await get(`/users/${username}`);
   const repos = [];
   for (let page = 1; page <= 3; page++) {
@@ -66,4 +77,4 @@ ${stats}
 <text x="32" y="236" font-size="12">${esc(legend)}</text>
 </svg>`;
 }
-module.exports = { fetchStats, renderCard };
+module.exports = { fetchStats, renderCard, valid, esc, client, THEMES };

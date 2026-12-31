@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page is not public | Git-portfoliocard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;display:flex;flex-direction:column;background:#FAF9F6;color:#1f1b18;font-family:Verdana,sans-serif}
+header{background:#D64A17;padding:12px 20px}
+.brand{display:inline-block;background:#FAF9F6;padding:6px 14px;border-radius:999px;font-weight:bold;font-size:14px;box-shadow:3px 3px 0 #7a2a0d}
+.brand b{color:#D64A17}
+main{flex:1;display:grid;place-items:center;padding:24px 16px}
+.box{width:100%;max-width:440px;background:#fff;border:2px solid #1f1b18;border-radius:16px;box-shadow:8px 8px 0 #D64A17;padding:44px 28px;text-align:center;animation:up .5s ease both}
+.lock{width:76px;height:76px;margin:0 auto 22px;border-radius:50%;background:#D64A17;display:grid;place-items:center}
+h1{font-size:24px;margin-bottom:12px}
+p{font-size:14px;line-height:1.7;color:#6b625c}
+a{display:inline-block;margin-top:26px;padding:12px 22px;border-radius:999px;background:#D64A17;color:#fff;text-decoration:none;font-weight:bold;font-size:14px;transition:transform .15s}
+a:hover,a:focus-visible{transform:translateY(-2px)}
+footer{text-align:center;font-size:12px;color:#8a817b;padding:16px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.box{animation:none}}
+</style>
+</head>
+<body>
+<header><span class="brand"><b>Git</b>-portfoliocard</span></header>
+<main>
+  <div class="box">
+    <div class="lock">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </div>
+    <h1>Page is not public</h1>
+    <p>This address is reserved for the API.</p>
+    <a href="https://git-portfoliocard.vercel.app">Go to website</a>
+  </div>
+</main>
+<footer>Git-portfoliocard</footer>
+</body>
+</html>
