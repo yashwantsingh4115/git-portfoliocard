@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-card",
+  "version": "1.0.0",
+  "description": "Turn a GitHub username into an SVG stats card",
+  "main": "src/card.js",
+  "bin": { "portfolio-card": "bin/cli.js" },
+  "files": ["src", "bin"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
